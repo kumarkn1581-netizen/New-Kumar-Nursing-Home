@@ -50,7 +50,9 @@ export function DoctorGallery({ lang, text }: GalleryProps) {
         {doctors.map((doctor, doctorIndex) => {
           const [cover, ...extra] = doctor.photos;
           const name = doctor.name[lang];
-          const specialty = text.specialties[doctor.specialty];
+          const specialty = doctor.specialty ? text.specialties[doctor.specialty] : undefined;
+          const work: string | undefined = doctor.work?.[lang] ?? specialty?.work;
+          const qualifications = typeof doctor.qualifications === "string" ? doctor.qualifications : doctor.qualifications[lang];
           const sectionId = "doctor-" + doctor.id;
           return (
             <section className={cover ? "doctor-profile" : "doctor-profile doctor-profile--text-only"} id={sectionId} key={doctor.id} aria-labelledby={sectionId + "-name"} data-scroll-reveal="">
@@ -67,10 +69,20 @@ export function DoctorGallery({ lang, text }: GalleryProps) {
                 {specialty?.role && <p className="doctor-specialty">{specialty.role}</p>}
                 <h3 id={sectionId + "-name"}>{name}</h3>
                 <p className="doctor-qualification">
-                  {text.degrees[doctor.degree]}
+                  {qualifications}
                   {doctor.additionalCredentials && <><br />{doctor.additionalCredentials}</>}
                 </p>
-                {specialty?.work && <p className="doctor-work">{specialty.work}</p>}
+                {work && <p className="doctor-work">{work}</p>}
+                {doctor.credentials && (
+                  <dl className="doctor-credentials">
+                    {doctor.credentials.map(({ label, value }) => (
+                      <div key={label}>
+                        <dt>{text.credentialLabels[label]}</dt>
+                        <dd>{typeof value === "string" ? value : value[lang]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
                 {extra.length > 0 && (
                   <div className="doctor-thumbnails">
                     {extra.map((image, index) => (

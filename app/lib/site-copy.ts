@@ -85,7 +85,10 @@ const en = {
     photoAlt:
       "AI-enhanced photograph of a consultation in the nursing home’s exam room",
     directory: "Jump to a doctor",
-    degrees: { md: "MBBS, MD", dnb: "MBBS, DNB", ms: "MBBS, MS", dch: "M.B.B.S., D.C.H. (PEDS.)" },
+    credentialLabels: {
+      role: "Professional role", expertise: "Additional expertise", training: "Training",
+      academicPosition: "Academic position", achievement: "Achievement", registration: "Medical registration",
+    },
     specialties: {
       obgyn: {
         role: "Obstetrics & Gynaecology",
@@ -346,7 +349,10 @@ const hi: typeof en = {
     photoAlt:
       "नर्सिंग होम के जाँच कक्ष में परामर्श की एआई से बेहतर की गई तस्वीर",
     directory: "डॉक्टर का परिचय देखें",
-    degrees: { md: "एमबीबीएस, एमडी", dnb: "एमबीबीएस, डीएनबी", ms: "एमबीबीएस, एमएस", dch: "M.B.B.S., D.C.H. (PEDS.)" },
+    credentialLabels: {
+      role: "पेशेवर भूमिका", expertise: "अतिरिक्त विशेषज्ञता", training: "प्रशिक्षण",
+      academicPosition: "शैक्षणिक पद", achievement: "उपलब्धि", registration: "चिकित्सा पंजीकरण",
+    },
     specialties: {
       obgyn: {
         role: "प्रसूति एवं स्त्री रोग",

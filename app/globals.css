@@ -341,6 +341,17 @@ h1 em, h2 em { font-family: Georgia, "Times New Roman", serif; font-weight: 400;
 }
 .doctor-qualification { color: var(--teal-dark); font-weight: 720; }
 .doctor-work { max-width: 46ch; color: var(--muted); }
+.doctor-credentials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 10px 22px;
+  width: 100%;
+  margin: 5px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.doctor-credentials dt { color: var(--muted); font-size: .82rem; }
+.doctor-credentials dd { margin: 0; font-size: .94rem; font-weight: 650; overflow-wrap: anywhere; }
 .doctor-thumbnails { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .doctor-thumbnail { position: relative; width: 87px; height: 61px; padding: 0; overflow: hidden; border: 1px solid #d7e6db; border-radius: 9px; background: #e1eee5; }
 .doctor-thumbnail:hover { border-color: var(--teal); }

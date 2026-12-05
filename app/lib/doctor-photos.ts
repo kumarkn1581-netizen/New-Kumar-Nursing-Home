@@ -11,8 +11,9 @@ export type DoctorPhoto = {
 type Doctor = {
   id: string;
   name: Localized;
-  specialty: "obgyn" | "surgery" | "anaesthesia";
-  degree: "md" | "dnb" | "ms";
+  specialty: "obgyn" | "surgery" | "anaesthesia" | "pediatrics";
+  degree: "md" | "dnb" | "ms" | "dch";
+  additionalCredentials?: string;
   photos: DoctorPhoto[];
 };
 
@@ -53,8 +54,16 @@ export const doctors: Doctor[] = [
     degree: "ms",
     photos: [
       { file: "abhinav-prakash-blue-scrubs", caption: { en: "Portrait in blue scrubs", hi: "नीले मेडिकल परिधान में" }, position: "center 24%" },
-      { file: "abhinav-prakash-white-shirt", caption: { en: "Portrait in a white shirt", hi: "सफ़ेद शर्ट में" }, position: "center 30%" },
-      { file: "abhinav-prakash-consultation-portrait", caption: { en: "Consultation portrait", hi: "परामर्श कक्ष में" }, position: "center 27%" },
+    ],
+  },
+  {
+    id: "Subodh-Kumar",
+    name: { en: "Dr. Subodh Kumar", hi: "डॉ. सुबोध कुमार" },
+    specialty: "pediatrics",
+    degree: "dch",
+    additionalCredentials: "P.M.C.H. (Patna) PGPN (BOSTON)",
+    photos: [
+      { file: "subodh-blue-scrubs", caption: { en: "Portrait in White scrubs", hi: "सफ़ेद मेडिकल परिधान में" }, position: "center 4%" },
     ],
   },
   {

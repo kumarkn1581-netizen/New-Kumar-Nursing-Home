@@ -64,10 +64,13 @@ export function DoctorGallery({ lang, text }: GalleryProps) {
                 <div className="doctor-profile-symbol" aria-hidden="true"><span className="icon-tile"><Icon name="doctor" size={30} /></span></div>
               )}
               <div className="doctor-profile-info">
-                <p className="doctor-specialty">{specialty.role}</p>
+                {specialty?.role && <p className="doctor-specialty">{specialty.role}</p>}
                 <h3 id={sectionId + "-name"}>{name}</h3>
-                <p className="doctor-qualification">{text.mbbs}, {text.degrees[doctor.degree]}</p>
-                <p className="doctor-work">{specialty.work}</p>
+                <p className="doctor-qualification">
+                  {text.degrees[doctor.degree]}
+                  {doctor.additionalCredentials && <><br />{doctor.additionalCredentials}</>}
+                </p>
+                {specialty?.work && <p className="doctor-work">{specialty.work}</p>}
                 {extra.length > 0 && (
                   <div className="doctor-thumbnails">
                     {extra.map((image, index) => (

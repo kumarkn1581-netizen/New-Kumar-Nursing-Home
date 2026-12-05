@@ -59,8 +59,8 @@ export const doctors: Doctor[] = [
     specialty: "obgyn",
     qualifications: "M.B.B.S., M.S. (Obs./Gynae.)",
     work: {
-      en: "Obstetrics and gynaecology consultations, including pregnancy and women’s reproductive health.",
-      hi: "गर्भावस्था और महिलाओं के प्रजनन स्वास्थ्य सहित प्रसूति एवं स्त्री रोग से जुड़े परामर्श।",
+      en: "Obstetrics and gynaecology consultations, including pregnancy and women’s reproductive health, with ultrasound services.",
+      hi: "गर्भावस्था और महिलाओं के प्रजनन स्वास्थ्य सहित प्रसूति एवं स्त्री रोग से जुड़े परामर्श तथा अल्ट्रासाउंड सेवाएँ।",
     },
     credentials: [
       { label: "role", value: { en: "Consultant Obstetrician / Gynaecologist", hi: "परामर्शदाता प्रसूति एवं स्त्री रोग विशेषज्ञ" } },
